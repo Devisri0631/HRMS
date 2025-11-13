@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRMS - Smart Performance Dashboard</title>
+<style>
+:root {
+  --primary: #007bff;
+  --success: #28a745;
+  --danger: #dc3545;
+  --bg: #f9fafc;
+  --text: #212529;
+  --card-bg: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: 25px auto;
+  padding: 25px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  color: var(--primary);
+  border-left: 4px solid var(--primary);
+  padding-left: 8px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 25px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.emp-details {
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.emp-details strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.progress-bar {
+  background: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+  height: 10px;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  background: var(--success);
+  height: 10px;
+}
+
+select, input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+button {
+  background: var(--success);
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+button:hover {
+  background: #218838;
+}
+
+#review-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#review-table th, #review-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+#review-table th {
+  background: var(--primary);
+  color: white;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--success);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  display: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% {opacity: 0; transform: translateY(20px);}
+  10%,90% {opacity: 1; transform: translateY(0);}
+  100% {opacity: 0; transform: translateY(20px);}
+}
+</style>
+</head>
+<body>
+
+<header><h1>Employee Performance</h1> </header>
+
+<div class="container">
+
+  <div class="card">
+    <label>Select Employee for Review:</label>
+    <select id="employeeSelector"></select>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- LEFT COLUMN -->
+    <div class="card" id="empCard">
+      <h2>Employee Snapshot</h2>
+      <div id="empInfo"><p>Please select an employee.</p></div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="card">
+      <h2>Performance Review Form</h2>
+      <form id="reviewForm">
+        <label>Employee Name:</label>
+        <input type="text" id="empName" readonly>
+
+        <label>Reviewer:</label>
+        <input type="text" id="reviewer" value="Arjun Reddy" readonly>
+
+        <label>Project Delivery:</label>
+        <select id="kpi1"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
+
+        <label>Teamwork:</label>
+        <select id="kpi2"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+
+        <label>Innovation:</label>
+        <select id="kpi3"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+
+        <label>Overall Rating (Auto):</label>
+        <input type="text" id="overall" readonly>
+
+        <label>Suggested Comment:</label>
+        <textarea id="comment" placeholder="Manager feedback..."></textarea>
+
+        <button type="submit">Save Review</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Review History</h2>
+    <table id="review-table">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Rating</th><th>Date</th><th>Action</th></tr>
+      </thead>
+      <tbody id="reviewBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Review saved successfully!</div>
+
+<script>
+const employees = [
+  { id: "EMP101", name: "Priya Sharma", role: "Product Manager", dept: "Product", exp: "4.5 Years", rating: 4.2 },
+  { id: "EMP102", name: "Ravi Kumar", role: "Sr Developer", dept: "Engineering", exp: "5 Years", rating: 4.4 },
+  { id: "EMP103", name: "Sunitha Rao", role: "UX Designer", dept: "Design", exp: "3.2 Years", rating: 3.9 },
+  { id: "EMP104", name: "Pujitha", role: "Data Analyst", dept: "Analytics", exp: "2 Years", rating: 5.0 },
+  { id: "EMP105", name: "Niharika", role: "Research Analyst", dept: "Research", exp: "3.8 Years", rating: 4.0 },
+  { id: "EMP106", name: "Rohit Verma", role: "QA Engineer", dept: "Testing", exp: "4 Years", rating: 3.7 },
+  { id: "EMP107", name: "Ananya Das", role: "HR Associate", dept: "HR", exp: "2.5 Years", rating: 4.1 },
+  { id: "EMP108", name: "Vijay Patil", role: "Marketing Lead", dept: "Marketing", exp: "6 Years", rating: 4.3 },
+  { id: "EMP109", name: "Sahana Iyer", role: "Recruiter", dept: "HR", exp: "3 Years", rating: 3.8 },
+  { id: "EMP110", name: "Manoj Shetty", role: "Operations Executive", dept: "Operations", exp: "5.5 Years", rating: 4.5 }
+];
+
+const empSelect = document.getElementById('employeeSelector');
+const empInfo = document.getElementById('empInfo');
+const empName = document.getElementById('empName');
+const reviewBody = document.getElementById('reviewBody');
+const toast = document.getElementById('toast');
+const STORAGE_KEY = "hrms_smart_reviews";
+
+function init() {
+  empSelect.innerHTML = "<option value=''>-- Select Employee --</option>";
+  employees.forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e.id;
+    opt.textContent = `${e.name} (${e.id})`;
+    empSelect.appendChild(opt);
+  });
+  loadReviews();
+}
+
+empSelect.addEventListener('change', () => {
+  const emp = employees.find(e => e.id === empSelect.value);
+  if (emp) {
+    empInfo.innerHTML = `
+      <div class="emp-details">
+        <strong>${emp.name}</strong><br>
+        <b>Employee ID:</b> ${emp.id}<br>
+        <b>Role:</b> ${emp.role}<br>
+        <b>Department:</b> ${emp.dept}<br>
+        <b>Experience:</b> ${emp.exp}<br>
+        <b>Performance Rating:</b> ${emp.rating}
+        <div class="progress-bar"><div class="progress-fill" style="width:${emp.rating*20}%"></div></div>
+      </div>`;
+    empName.value = emp.name;
+  }
+});
+
+document.querySelectorAll('#kpi1, #kpi2, #kpi3').forEach(sel => sel.addEventListener('change', calcOverall));
+
+function calcOverall() {
+  const avg = (
+    (+document.getElementById('kpi1').value +
+    +document.getElementById('kpi2').value +
+    +document.getElementById('kpi3').value) / 3
+  ).toFixed(1);
+  document.getElementById('overall').value = avg;
+  autoComment(avg);
+}
+
+function autoComment(score) {
+  const commentBox = document.getElementById('comment');
+  if (score >= 4.5) commentBox.value = "Outstanding performance — exceeds expectations!";
+  else if (score >= 4) commentBox.value = "Very good work — consistent and reliable.";
+  else if (score >= 3) commentBox.value = "Satisfactory performance with room for improvement.";
+  else commentBox.value = "Needs significant improvement and close monitoring.";
+}
+
+document.getElementById('reviewForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!empSelect.value) return alert("Select an employee first!");
+  const review = {
+    id: empSelect.value,
+    name: empName.value,
+    overall: document.getElementById('overall').value || 'N/A',
+    date: new Date().toLocaleString()
+  };
+  const reviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  reviews.push(review);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+  loadReviews();
+  showToast("Review saved!");
+  e.target.reset();
+});
+
+function loadReviews() {
+  const reviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  reviewBody.innerHTML = reviews.length ? reviews.map(r => `
+    <tr>
+      <td>${r.id}</td><td>${r.name}</td><td>${r.overall}</td><td>${r.date}</td>
+      <td><button style="background:#dc3545;" onclick="deleteReview('${r.id}')">Delete</button></td>
+    </tr>
+  `).join('') : "<tr><td colspan='5'>No reviews yet</td></tr>";
+}
+
+function deleteReview(id) {
+  if (confirm("Delete this review?")) {
+    const reviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(r => r.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+    loadReviews();
+    showToast("Review deleted!");
+  }
+}
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 2500);
+}
+
+init();
+calcOverall();
+</script>
+</body>
+</html>

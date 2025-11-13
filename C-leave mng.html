@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRMS - Attendance/Leave Management</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+        :root {
+            --bg: #f3f6fb;
+            --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+            --card: #ffffff;
+            --accent: #0066cc;
+            --muted: #64748b;
+            --dark: #1e293b;
+
+            /* Leave Management Specific Colors */
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --container-bg: #fff;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            height: 100vh;
+            color: var(--dark);
+        }
+
+        /* --- 2. Main Content Area --- */
+        .main-content {
+            padding-left: 100px; 
+            flex-grow: 1;
+            padding-top: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+            overflow-y: auto;
+            width: 100%; 
+            box-sizing: border-box;
+        }
+
+        .content-container {
+            max-width: 900px; 
+            padding: 30px;
+            background-color: var(--container-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1.content-title {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Leave Balance Section */
+        #leave-balance {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #e9f7ff;
+            border-radius: 8px;
+            border: 1px solid #cce5ff;
+        }
+
+        .balance-item {
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .balance-item strong {
+            display: block;
+            font-size: 24px;
+            color: #0056b3;
+        }
+
+        .balance-item span {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Form Styles */
+        #leave-application {
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        #leave-form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        #leave-form input:not([type="submit"]), 
+        #leave-form select, 
+        #leave-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+
+        #leave-form button {
+            background-color: var(--success-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        #leave-form button:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Table Styles */
+        #leave-history {
+            margin-top: 30px;
+        }
+        
+        #history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        #history-table th, #history-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+
+        #history-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        #history-table tbody tr:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+
+        /* Status Colors */
+        .status-Pending { color: #ff9800; font-weight: 700; } 
+        .status-Approved { color: #4CAF50; font-weight: 700; } 
+        .status-Rejected { color: #f44336; font-weight: 700; } 
+    </style>
+</head>
+<body>
+    
+
+    <div class="main-content">
+        <div class="content-container">
+            <h1 class="content-title">🗓️ Employee Leave Management</h1>
+            
+            <section id="employee-selection" style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                <h2>Employee Selector</h2>
+                <label for="employee-selector" style="font-weight: bold; margin-bottom: 8px;">Select Employee:</label>
+                <select id="employee-selector" style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                    <option value="">-- Select an Employee --</option>
+                    </select>
+            </section>
+            
+            <section id="leave-balance">
+                <div class="balance-item">
+                    <strong>12</strong>
+                    <span>Annual Leaves</span>
+                </div>
+                <div class="balance-item">
+                    <strong>8</strong>
+                    <span>Sick Leaves</span>
+                </div>
+                <div class="balance-item">
+                    <strong>4</strong>
+                    <span>Casual Leaves</span>
+                </div>
+            </section>
+            
+            <section id="leave-application">
+                <h2>Apply for Leave</h2>
+                <form id="leave-form">
+                    <p>Current Employee: <strong id="current-employee-info">Please select an employee.</strong></p>
+
+                    <label for="leave-type">Leave Type:</label>
+                    <select id="leave-type" required>
+                        <option value="">-- Select Leave Type --</option>
+                        <option value="Annual">Annual Leave</option>
+                        <option value="Sick">Sick Leave</option>
+                        <option value="Casual">Casual Leave</option>
+                    </select>
+
+                    <label for="approver">Approver/Manager:</label>
+                    <select id="approver" required>
+                        <option value="Manager A">Manager A</option>
+                        <option value="Manager B">Manager B</option>
+                    </select>
+
+                    <label for="start-date">Start Date:</label>
+                    <input type="date" id="start-date" required>
+
+                    <label for="end-date">End Date:</label>
+                    <input type="date" id="end-date" required>
+
+                    <label for="reason">Reason:</label>
+                    <textarea id="reason" rows="3" placeholder="Enter reason for leave..." required></textarea>
+
+                    <button type="submit" id="submit-btn" disabled>🚀 Submit Request</button>
+                </form>
+            </section>
+
+            <section id="leave-requests" style="margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+                <h2>Submitted Leave Requests</h2>
+                <ul id="requests-list" style="list-style: none; padding: 0;">
+                    <!-- Dynamic list of submitted requests will appear here -->
+                </ul>
+            </section>
+
+            <hr style="margin: 30px 0;">
+
+            <section id="leave-history">
+                <h2>📅 Leave History</h2>
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Employee (ID/Name)</th> 
+                            <th>Dates</th>
+                            <th>Type</th>
+                            <th>Days</th>
+                            <th>Approver</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        // === 1. EMPLOYEE DATA STORAGE ===
+        const employeeData = {
+            'EMP101': 'Devi Sri',
+            'EMP102': 'Ramesh Kumar',
+            'EMP103': 'Anjali Varma',
+            'EMP104': 'Sandeep Reddy',
+            'EMP105': 'pujitha',
+            'EMP106': 'Lavanya',
+            'EMP107': 'Sravani'
+        };
+
+  
+
+        // --- Leave Management JS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const leaveForm = document.getElementById('leave-form');
+            const historyTableBody = document.querySelector('#history-table tbody');
+            const startDateInput = document.getElementById('start-date');
+            const employeeSelector = document.getElementById('employee-selector');
+            
+            // CORRECTED: Select elements by the correct IDs from the updated HTML
+            const employeeNameSidebar = document.getElementById('employee-name-sidebar');
+            const employeeIdDisplay = document.getElementById('employee-id-display');
+            
+            const currentEmployeeInfo = document.getElementById('current-employee-info');
+            const submitBtn = document.getElementById('submit-btn');
+
+            let currentEmployeeId = null;
+            let currentEmployeeName = null;
+
+            // --- Function to populate the Employee Selector Dropdown ---
+            function populateEmployeeSelector() {
+                for (const id in employeeData) {
+                    const name = employeeData[id];
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = `${id} - ${name}`;
+                    employeeSelector.appendChild(option);
+                }
+            }
+
+            // --- Function to update the UI when a new employee is selected ---
+            function updateEmployeeUI(id) {
+                if (!id) {
+                    currentEmployeeId = null;
+                    currentEmployeeName = null;
+
+                    employeeNameSidebar.textContent = "HR Admin"; 
+                    employeeIdDisplay.textContent = "ID: ADMIN001"; 
+                    currentEmployeeInfo.textContent = "Please select an employee.";
+                    submitBtn.disabled = true; 
+                    return;
+                }
+
+                currentEmployeeId = id;
+                currentEmployeeName = employeeData[id];
+                
+              
+                
+                // Update the Leave Application form header
+                currentEmployeeInfo.textContent = `${currentEmployeeName} (${currentEmployeeId})`;
+                submitBtn.disabled = false; // Enable submission once an employee is selected
+                
+               
+            }
+
+            // Event Listener for Employee Selector Change
+            employeeSelector.addEventListener('change', (event) => {
+                updateEmployeeUI(event.target.value);
+                renderLeaveHistory(); // Re-render to show history for the newly selected user
+                renderRequestsList(); // Also render the requests list
+            });
+
+
+            // 1. Set Min Date for Start Date 
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); 
+            const todayISO = new Date().toISOString().split('T')[0];
+            startDateInput.setAttribute('min', todayISO);
+
+            // 2. Load records from Local Storage
+            let leaveRecords = JSON.parse(localStorage.getItem('leaveRecords')) || [];
+
+            function calculateDays(start, end) {
+                const startDate = new Date(start);
+                const endDate = new Date(end);
+                
+                if (isNaN(startDate) || isNaN(endDate) || startDate > endDate) {
+                    return 0; 
+                }
+                
+                // To include the start and end dates, add +1
+                const diffTime = Math.abs(endDate - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; 
+                return diffDays;
+            }
+
+            function renderLeaveHistory() {
+                historyTableBody.innerHTML = '';
+
+                // Filter records to show only the history of the currently selected employee
+                const filteredRecords = currentEmployeeId
+                    ? leaveRecords.filter(record => record.employeeId === currentEmployeeId)
+                    : leaveRecords; // Show all if no employee is selected
+
+                if (filteredRecords.length === 0) {
+                    const row = historyTableBody.insertRow();
+                    const cell = row.insertCell();
+                    cell.colSpan = 6;
+                    cell.textContent = currentEmployeeId
+                        ? `${currentEmployeeName} has no leave requests submitted yet.`
+                        : 'Please select an employee to view history.';
+                    cell.style.textAlign = 'center';
+                    return;
+                }
+
+                filteredRecords.sort((a, b) => new Date(b.startDate) - new Date(a.startDate)); // Sort by newest first
+
+                filteredRecords.forEach(record => {
+                    const row = historyTableBody.insertRow();
+
+                    const nameFromData = employeeData[record.employeeId] || 'Unknown';
+                    const displayEmployeeName = record.employeeName || nameFromData;
+
+                    row.insertCell().textContent = `${record.employeeId} (${displayEmployeeName})`;
+                    row.insertCell().textContent = `${record.startDate} to ${record.endDate}`;
+                    row.insertCell().textContent = record.leaveType;
+                    row.insertCell().textContent = calculateDays(record.startDate, record.endDate);
+                    row.insertCell().textContent = record.approver;
+
+                    const statusCell = row.insertCell();
+                    statusCell.textContent = record.status;
+                    statusCell.className = `status-${record.status}`;
+                });
+            }
+
+            function renderRequestsList() {
+                const requestsList = document.getElementById('requests-list');
+                requestsList.innerHTML = '';
+
+                // Filter records to show only the history of the currently selected employee
+                const filteredRecords = currentEmployeeId
+                    ? leaveRecords.filter(record => record.employeeId === currentEmployeeId)
+                    : leaveRecords; // Show all if no employee is selected
+
+                if (filteredRecords.length === 0) {
+                    const li = document.createElement('li');
+                    li.textContent = currentEmployeeId
+                        ? `${currentEmployeeName} has no submitted requests.`
+                        : 'No requests submitted yet.';
+                    requestsList.appendChild(li);
+                    return;
+                }
+
+                filteredRecords.sort((a, b) => new Date(b.startDate) - new Date(a.startDate)); // Sort by newest first
+
+                filteredRecords.forEach(record => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${record.leaveType}</strong> from ${record.startDate} to ${record.endDate} (${calculateDays(record.startDate, record.endDate)} days) - Status: <span class="status-${record.status}">${record.status}</span>`;
+                    requestsList.appendChild(li);
+                });
+            }
+
+            // Event Listener: Form Submission
+            leaveForm.addEventListener('submit', (event) => {
+                event.preventDefault(); 
+                
+                if (!currentEmployeeId) {
+                    alert('Please select an employee before submitting a leave request.');
+                    return;
+                }
+
+                const startDate = document.getElementById('start-date').value;
+                const endDate = document.getElementById('end-date').value;
+                
+                const startDT = new Date(startDate);
+                const endDT = new Date(endDate);
+                startDT.setHours(0, 0, 0, 0); 
+
+                if (startDT > endDT) {
+                    alert('Error: End Date cannot be before the Start Date!');
+                    return; 
+                }
+
+                // NOTE: Using a simple date comparison for today
+                const todayForCheck = new Date(todayISO); // Today without time
+                if (startDT < todayForCheck) { 
+                     alert('Error: Cannot apply for a leave on a past date!');
+                     return; 
+                }
+
+                const newLeave = {
+                    id: Date.now(), 
+                    employeeId: currentEmployeeId, 
+                    employeeName: currentEmployeeName, 
+                    leaveType: document.getElementById('leave-type').value,
+                    approver: document.getElementById('approver').value, 
+                    startDate: startDate,
+                    endDate: endDate,
+                    reason: document.getElementById('reason').value,
+                    status: 'Pending' 
+                };
+
+                leaveRecords.push(newLeave);
+
+                localStorage.setItem('leaveRecords', JSON.stringify(leaveRecords));
+
+                renderLeaveHistory();
+                renderRequestsList(); // Also render the requests list after submission
+
+                leaveForm.reset();
+                document.getElementById('start-date').setAttribute('min', todayISO); // Reset min date after form reset
+
+                alert(`Leave request submitted successfully for ${currentEmployeeName}! Status: Pending`);
+            });
+
+            // Initial setup
+            populateEmployeeSelector();
+            updateEmployeeUI(null); // Initialize UI with no selection
+            renderLeaveHistory(); 
+            
+            // Set the sidebar's default user
+            employeeNameSidebar.textContent = employeeData['EMP101'];
+            employeeIdDisplay.textContent = `ID: EMP101`;
+        });
+    </script>
+</body>
+</html>

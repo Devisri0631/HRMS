@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR and Benefits Administration</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+      :root {
+      --bg: #f3f6fb;
+      --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+      --card: #ffffff;
+      --accent: #0066cc;
+      --muted: #64748b;
+      --dark: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      display: flex;
+      height: 100vh;
+      color: var(--dark);
+    }
+
+    /* Right side */
+    .main {
+      flex: 1;
+      padding: 40px 50px;
+      overflow-y: auto;
+      background: var(--bg);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main h1 {
+      font-size: 30px;
+      margin-bottom: 30px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      border-left: 6px solid var(--accent);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--dark);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .benefits-table {
+      margin-top: 50px;
+      background: var(--card);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.8s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 16px;
+    }
+
+    th {
+      background-color: var(--accent);
+      color: white;
+      font-size: 15px;
+    }
+
+    td {
+      color: var(--dark);
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f6fc;
+    }
+
+    .policy {
+      margin-top: 50px;
+      background: lightcyan;
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 6px solid var(--accent);
+    }
+
+    .policy h2 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .policy p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .feedback {
+      background: var(--card);
+      margin-top: 40px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .feedback h2 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback p {
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+
+ 
+
+  <!-- Right Side -->
+  <div class="main">
+    <h1><i class="fa-solid fa-users-gear"></i> HR & Benefits Administration</h1>
+
+    <div class="overview">
+      <div class="card">
+        <h3><i class="fa-solid fa-shield-heart"></i> Employee Insurance</h3>
+        <p>Health & Life Insurance provided by ICICI Lombard.</p>
+        <p><b>Coverage:</b> ₹5,00,000 per employee</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-piggy-bank"></i> Retirement Benefits</h3>
+        <p>Includes PF, Gratuity, and Pension Contributions.</p>
+        <p><b>Employer Contribution:</b> 12% of basic salary</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-heart-pulse"></i> Employee Wellness</h3>
+        <p>Free gym memberships, yoga sessions, and counseling support.</p>
+        <p><b>Upcoming:</b> Wellness Week (Dec 2025)</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-award"></i> Bonus & Rewards</h3>
+        <p>Quarterly performance-based bonuses & employee awards.</p>
+        <p><b>Next Evaluation:</b> January 2026</p>
+      </div>
+    </div>
+
+    <div class="benefits-table">
+      <table>
+        <tr>
+          <th>Benefit Name</th>
+          <th>Description</th>
+          <th>Eligibility</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Parental Leave</td>
+          <td>12 weeks paid leave for new parents.</td>
+          <td>All full-time employees</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Health Checkups</td>
+          <td>Annual free health screening for all employees.</td>
+          <td>All employees</td>
+          <td>Ongoing</td>
+        </tr>
+        <tr>
+          <td>Education Assistance</td>
+          <td>Reimbursement for professional certification courses.</td>
+          <td>After 1 year of service</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td>Meal Coupons</td>
+          <td>Monthly Sodexo cards for meal benefits.</td>
+          <td>All employees</td>
+          <td>Active</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="policy">
+      <h2><i class="fa-solid fa-file-shield"></i> HR Policy Update</h2>
+      <p>New remote work policy effective from November 2025 — employees may work up to 3 days per week remotely upon manager approval. Policy applies to all departments.</p>
+    </div>
+
+    <div class="feedback">
+      <h2><i class="fa-solid fa-comments"></i> Employee Feedback</h2>
+      <p>⭐ “The new insurance plan is great; easy claims and full coverage.” — Ramesh</p>
+      <p>⭐ “Appreciate the wellness program, yoga sessions are refreshing.” — Kavitha</p>
+      <p>⭐ “Remote work policy helps with work-life balance.” — Manish</p>
+    </div>
+  </div>
+
+</body>
+</html>

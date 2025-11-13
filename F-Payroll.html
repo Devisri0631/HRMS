@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <style>
+    /* Variables */
+    :root {
+      --bg: #f3f6fb;
+      --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+      --card: #ffffff;
+      --accent: #0066cc;
+      --muted: #64748b;
+      --dark: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      display: flex;
+      height: 100vh;
+      color: var(--dark);
+      /* Ensure main content is scrollable if needed */
+      overflow-x: hidden;
+    }
+
+    
+
+    /* Main Content Area */
+    .main-content {
+      flex-grow: 1; /* Allows main content to take up remaining space */
+      padding: 0;
+      overflow-y: auto; /* Allows main content to scroll */
+    }
+
+    header {
+      background-color: #0056b3;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: white;
+      margin: 20px 5%;
+      padding: 15px 20px;
+      width: 90%;
+      max-width: 1200px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+    }
+
+    .filter-bar select, .filter-bar input {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .add-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .add-btn:hover { background-color: #0056b3; }
+
+    /* Payroll Table */
+    .payroll-table {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th {
+      background-color: #0056b3;
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tr:hover { background-color: #f1f1f1; }
+
+    .download-btn, .edit-btn {
+      background-color: #0056b3;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: 5px;
+    }
+    .edit-btn { background-color: #28a745; }
+    .download-btn:hover, .edit-btn:hover { opacity: 0.85; }
+
+    footer {
+      text-align: center;
+      margin: 20px;
+      color: #555;
+    }
+
+    /* Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      overflow: auto; /* Allow scrolling within the modal backdrop */
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 5% auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: #888;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-content h2 { margin-top: 0; color: #0056b3; }
+
+    .modal-content input {
+      width: calc(100% - 16px);
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #0056b3;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .submit-btn:hover { background: #003f8a; }
+
+    /* Salary Calculator */
+    .calc-section {
+      width: 90%;
+      max-width: 1200px;
+      margin: 25px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+    }
+
+    .calc-section h3 {
+      color: #0056b3;
+      margin-top: 0;
+    }
+
+    .calc-section input {
+      margin: 8px 5px;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: calc(33% - 20px); /* Distribute width for 3 inputs */
+      min-width: 120px;
+      box-sizing: border-box;
+    }
+
+    .calc-section button {
+      padding: 8px 15px;
+      border: none;
+      background-color: #0077b6;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .calc-section button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+   
+  </style>
+</head>
+<body>
+
+ 
+
+  <div class="main-content">
+    
+    <header>
+      <h1><i class="fa-solid fa-money-check-dollar"></i> Payroll Management</h1>
+      <div><i class="fa-solid fa-calendar-days"></i> Payroll Records</div>
+    </header>
+
+    <div class="filter-bar">
+      <div>
+        <label>Date:</label>
+        <input type="date" id="payrollDate" />
+      </div>
+      <div>
+        <input type="text" id="searchInput" placeholder="Search Employee..." />
+        <button class="add-btn" id="openForm"><i class="fa-solid fa-plus"></i> Add Salary</button>
+      </div>
+    </div>
+
+    <table class="payroll-table" id="payrollTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>Basic Pay</th>
+          <th>Bonus</th>
+          <th>Deductions</th>
+          <th>Net Pay</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>EMP001</td><td>Devi Sri</td><td>HR</td><td>45000</td><td>5000</td><td>2000</td><td>48000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP002</td><td>Ravi Kumar</td><td>Finance</td><td>50000</td><td>4000</td><td>3000</td><td>51000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP003</td><td>Priya Reddy</td><td>IT</td><td>60000</td><td>6000</td><td>4000</td><td>62000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP004</td><td>Manoj Varma</td><td>Admin</td><td>42000</td><td>3500</td><td>2500</td><td>43000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP005</td><td>Sneha Patil</td><td>Marketing</td><td>47000</td><td>4000</td><td>2000</td><td>49000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP006</td><td>Rajesh Shah</td><td>Sales</td><td>47000</td><td>4000</td><td>2000</td><td>49000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+        <tr>
+          <td>EMP007</td><td>Anjali Mehra</td><td>HR</td><td>47000</td><td>4000</td><td>2000</td><td>49000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr><tr>
+          <td>EMP008</td><td>Vikram Goel</td><td>IT</td><td>47000</td><td>4000</td><td>2000</td><td>49000</td>
+          <td><button class="edit-btn"><i class="fa-solid fa-pen"></i></button> <button class="download-btn"><i class="fa-solid fa-download"></i></button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="calc-section">
+      <h3><i class="fa-solid fa-calculator"></i> Salary Calculator</h3>
+      <input type="number" id="basic_calc" placeholder="Basic Pay" />
+      <input type="number" id="bonus_calc" placeholder="Bonus" />
+      <input type="number" id="deductions_calc" placeholder="Deductions" />
+      <button onclick="calculateSalary()">Calculate</button>
+      <p id="result"></p>
+    </div>
+
+    <footer>© 2025 HRMS Payroll System | All Rights Reserved</footer>
+  </div>
+
+  <div class="modal" id="salaryModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeForm">&times;</span>
+      <h2 id="formTitle">Add Salary</h2>
+      <input type="text" id="empId" placeholder="Employee ID" required />
+      <input type="text" id="empName" placeholder="Employee Name" required />
+      <input type="text" id="empDept" placeholder="Department" required />
+      <input type="number" id="basicPay" placeholder="Basic Pay" required />
+      <input type="number" id="bonus_modal" placeholder="Bonus" />
+      <input type="number" id="deductions_modal" placeholder="Deductions" />
+      <input type="number" id="netPay" placeholder="Net Pay (auto)" readonly />
+      <button class="submit-btn" id="saveSalary">Save</button>
+    </div>
+  </div>
+
+  <script>
+    // --- DOM Element References ---
+    const searchInput = document.getElementById('searchInput');
+    const modal = document.getElementById('salaryModal');
+    const openForm = document.getElementById('openForm');
+    const closeForm = document.getElementById('closeForm');
+    const saveSalary = document.getElementById('saveSalary');
+    
+    // Modal Inputs
+    const empId = document.getElementById('empId');
+    const empName = document.getElementById('empName');
+    const empDept = document.getElementById('empDept');
+    const basicPay = document.getElementById('basicPay');
+    const bonus_modal = document.getElementById('bonus_modal'); 
+    const deductions_modal = document.getElementById('deductions_modal'); 
+    const netPay = document.getElementById('netPay');
+    const formTitle = document.getElementById('formTitle');
+    
+    let editRow = null;
+
+    // 🔍 Search Employee
+    searchInput.addEventListener('keyup', function() {
+      const filter = this.value.toLowerCase();
+      document.querySelectorAll('#payrollTable tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+      });
+    });
+
+    // ➕ Open Modal
+    openForm.onclick = () => {
+      modal.style.display = "block";
+      formTitle.textContent = "Add Salary";
+      editRow = null;
+      // Clear all modal input fields
+      document.querySelectorAll('.modal-content input').forEach(i => i.value = '');
+    };
+
+    // ❌ Close Modal
+    closeForm.onclick = () => modal.style.display = "none";
+    
+    // Close modal when clicking outside
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+    // 🧮 Auto Calculate Net Pay in Modal
+    [basicPay, bonus_modal, deductions_modal].forEach(el => {
+      el.addEventListener('input', () => {
+        const basic = parseFloat(basicPay.value) || 0;
+        const bon = parseFloat(bonus_modal.value) || 0;
+        const ded = parseFloat(deductions_modal.value) || 0;
+        // Calculation: Basic + Bonus - Deductions
+        netPay.value = (basic + bon - ded).toFixed(0);
+      });
+    });
+
+    // 💾 Save Salary (Add/Edit)
+    saveSalary.onclick = () => {
+      const id = empId.value.trim();
+      const name = empName.value.trim();
+      const dept = empDept.value.trim();
+      const basic = basicPay.value;
+      const bon = bonus_modal.value || 0;
+      const ded = deductions_modal.value || 0;
+      const net = netPay.value;
+
+      if (!id || !name || !dept || !basic) {
+        alert("Please fill all required fields!");
+        return;
+      }
+      
+      // Template string for table row cells and actions
+      const rowContent = `
+        <td>${id}</td>
+        <td>${name}</td>
+        <td>${dept}</td>
+        <td>${basic}</td>
+        <td>${bon}</td>
+        <td>${ded}</td>
+        <td>${net}</td>
+        <td>
+          <button class="edit-btn"><i class='fa-solid fa-pen'></i></button>
+          <button class="download-btn"><i class='fa-solid fa-download'></i></button>
+        </td>
+      `;
+
+      if (editRow) {
+        // Edit existing row
+        editRow.innerHTML = rowContent;
+      } else {
+        // Add new row
+        const table = document.querySelector("#payrollTable tbody");
+        const newRow = document.createElement("tr");
+        newRow.innerHTML = rowContent;
+        table.appendChild(newRow);
+      }
+
+      modal.style.display = "none";
+      attachEditButtons(); // Re-attach listeners to new/edited rows
+    };
+
+    // ✏️ Edit & Download Buttons Functionality
+    function attachEditButtons() {
+      // Attach Edit listener
+      document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.onclick = e => {
+          editRow = e.target.closest('tr');
+          const cells = editRow.querySelectorAll('td');
+          // Populate modal with row data
+          empId.value = cells[0].textContent;
+          empName.value = cells[1].textContent;
+          empDept.value = cells[2].textContent;
+          basicPay.value = cells[3].textContent;
+          bonus_modal.value = cells[4].textContent;
+          deductions_modal.value = cells[5].textContent;
+          netPay.value = cells[6].textContent;
+          
+          formTitle.textContent = "Edit Salary";
+          modal.style.display = "block";
+        };
+      });
+
+      // Attach Download listener
+      document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.onclick = () => alert("Payslip downloaded successfully!");
+      });
+    }
+
+    // Initial setup: Attach listeners to existing table data
+    attachEditButtons();
+
+    // 🧮 Dedicated Salary Calculator Function
+    function calculateSalary() {
+      const basic = parseFloat(document.getElementById('basic_calc').value) || 0;
+      const bonus = parseFloat(document.getElementById('bonus_calc').value) || 0;
+      const deductions = parseFloat(document.getElementById('deductions_calc').value) || 0;
+      const net = basic + bonus - deductions;
+      document.getElementById('result').textContent = `Net Salary: ₹${net.toFixed(2)}`;
+    }
+
+  
+ 
+  </script>
+</body>
+</html>

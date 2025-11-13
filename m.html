@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next-Gen Hiring & Talent Acquisition Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables for easy color change (Professional Blue & Accent Green) */
+        :root {
+            --primary-blue: #1E3A8A; 
+            --accent-green: #059669; 
+            --background-base: #F9FAFB;
+            --card-background: #ffffff;
+            --text-dark: #1F2937;
+            --text-light: #F9FAFB;
+            --secondary-accent: #FBBF24; /* Yellow for highlights/active state */
+        }
+
+        /* Basic Reset and Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-base); 
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-dark);
+            font-weight: 800;
+        }
+
+        /* Header/Hero Section Styling */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-blue), #104e7c);
+            color: var(--text-light);
+            /* Height Reduction: 100px to 80px */
+            padding: 80px 5%; 
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25); /* Adjusted shadow */
+        }
+
+        .hero-section h1 {
+            /* Font Size Reduction: 3.8em to 3.2em */
+            font-size: 3.2em; 
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+        .hero-section h2 {
+            /* Font Size Reduction: 1.6em to 1.4em */
+            font-size: 1.4em; 
+            font-weight: 600;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        /* Feature Section Styling - Cards More Effective */
+        .feature-section {
+            padding: 60px 7%; /* Reduced padding from 70px */
+            margin: 30px auto;
+            /* Width Reduction: 1200px to 1000px */
+            max-width: 1000px; 
+            background-color: var(--card-background);
+            border-radius: 12px;
+            /* More Effective Card Shadow */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05); 
+            border-top: 5px solid var(--accent-green); /* Increased border thickness for emphasis */
+            
+            /* For JS scroll animation */
+            opacity: 0;
+            transform: translateY(30px); /* Reduced translate Y */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Adjusted transition */
+        }
+
+        .feature-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-section h3 {
+            /* Font Size Reduction: 2.1em to 1.8em */
+            font-size: 1.8em; 
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            /* Font Size Reduction: 1.4em to 1.2em */
+            font-size: 1.2em; 
+            font-weight: 600;
+            color: var(--accent-green);
+            margin: 10px 0 30px 0;
+            border-left: 3px solid var(--accent-green);
+            padding-left: 15px;
+        }
+
+        /* Job Posts Section */
+        .logo-list {
+            margin-top: 35px;
+            display: flex;
+            gap: 15px; /* Reduced gap */
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* INTERACTIVE BUTTONS */
+        .portal-logo {
+            cursor: pointer; /* Makes it look clickable */
+            font-weight: 700;
+            color: var(--primary-blue);
+            padding: 8px 16px; /* Reduced padding */
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            background-color: var(--background-base);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        .portal-logo:hover {
+            background-color: var(--secondary-accent);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .portal-logo:active {
+             transform: translateY(1px); /* Press effect */
+        }
+        /* END INTERACTIVE BUTTONS */
+
+        /* Resume Parsing Visuals */
+        .parsing-section {
+            display: flex;
+            gap: 40px; /* Reduced gap */
+            align-items: center;
+        }
+
+        .parsing-section .content-left {
+            flex: 2;
+        }
+
+        .parsing-section .visual-right {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--background-base); 
+            padding: 20px; /* Reduced padding */
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .parsing-steps .step-label {
+            display: block;
+            background-color: var(--card-background);
+            margin: 8px 0; /* Reduced margin */
+            padding: 8px; /* Reduced padding */
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid #D1D5DB;
+        }
+        
+        /* Iframe for PDF preview height adjustment */
+        #pdf-preview {
+            height: 300px !important; /* Reduced iframe height for less vertical space */
+        }
+
+
+        .parsing-steps .active-status {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* Analytics Pipeline Visual (Not used in the HTML but kept for completeness) */
+        .pipeline-visual {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .pipeline-stage {
+            flex: 1;
+            padding: 15px 10px;
+            background-color: var(--background-base);
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .pipeline-stage span {
+            display: block;
+            font-size: 2.2em;
+            color: var(--accent-green);
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        /* Routing Workflow Visual */
+        .workflow-visual {
+            margin-top: 30px;
+        }
+        .workflow-visual ul {
+            list-style-type: none;
+            padding-left: 0;
+            display: flex;
+            gap: 30px; /* Reduced gap */
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        /* INTERACTIVE WORKFLOW STEPS */
+        .workflow-visual li {
+            cursor: pointer; /* Makes it look clickable */
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 10px 20px; /* Reduced padding */
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .workflow-visual li:hover {
+            background-color: var(--secondary-accent);
+            color: var(--text-dark);
+        }
+        .workflow-visual li.active {
+            background-color: var(--accent-green);
+            color: var(--text-light);
+            box-shadow: 0 6px 12px rgba(5, 150, 105, 0.4);
+        }
+        .workflow-visual li:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -25px; /* Adjusted position */
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.3em; /* Reduced size */
+        }
+        /* Workflow Details Panel */
+        #workflow-details {
+            min-height: 80px; /* Reduced min-height */
+            padding: 15px; /* Reduced padding */
+            border: 1px dashed #D1D5DB;
+            border-radius: 8px;
+            background-color: var(--background-base);
+            text-align: left;
+            margin-top: 15px; /* Reduced margin */
+            transition: all 0.3s ease;
+        }
+        /* Candidate Friendly Feedback Box Style */
+        .feedback-box {
+            background-color: #E6F3F1; /* Light green background */
+            border-left: 6px solid var(--accent-green); 
+            padding: 20px; /* Reduced padding */
+            margin: 25px 0; /* Reduced margin */
+            font-style: italic;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-box .closing-note {
+            font-weight: 600;
+            margin-top: 15px; /* Reduced margin */
+            color: var(--primary-blue);
+            font-style: normal;
+        }
+        /* Call to Action (CTA) Style */
+        .cta {
+            text-align: center;
+            /* Font Size Reduction: 1.6em to 1.4em */
+            font-size: 1.4em; 
+            font-weight: 800;
+            color: #DC2626; /* Strong emphasis color */
+            margin-top: 30px; /* Reduced margin */
+            text-transform: uppercase;
+        }
+        /* Media Query for Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.2em; /* Adjusted for smaller screens */
+            }
+            .feature-section {
+                 padding: 40px 5%; /* Reduced padding */
+            }
+            .parsing-section {
+                flex-direction: column;
+                gap: 20px; /* Reduced gap */
+            }
+            .pipeline-visual {
+                flex-wrap: wrap;
+            }
+            .pipeline-stage {
+                flex-basis: 45%; 
+                margin-bottom: 10px;
+                padding: 15px 5px;
+            }
+            .workflow-visual ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px; /* Reduced gap */
+            }
+            .workflow-visual ul li:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                top: 100%;
+                transform: translate(50%, 5px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="header-info">
+            <h2>THE FUTURE OF TALENT ACQUISITION</h2>
+            <h1>INTEGRATED HIRING & ONBOARDING</h1>
+            <p>Applicant Tracking System | Hiring Software | Offer Management | Employee Onboarding</p>
+        </div>
+    </header>
+
+    <section class="feature-section job-posts-section">
+        <h3>ONE-CLICK JOB POSTS</h3>
+        <p class="tagline">Post once, publish everywhere</p>
+        <p>With our solution, a single job post goes live across all major portals, your corporate career site, and referral networks in seconds. All candidates flow into **one central pipeline**, maximizing your reach with minimal effort.</p>
+        <div class="logo-list">
+            <span class="portal-logo" onclick="openPortal('LinkedIn')">LinkedIn</span>
+            <span class="portal-logo" onclick="openPortal('Indeed')">Indeed</span>
+            <span class="portal-logo" onclick="openPortal('Naukri')">Naukri</span>
+            <span class="portal-logo" onclick="openPortal('Monster India')">Monster India</span>
+             <span class="portal-logo" onclick="openPortal('Freshersworld')">Freshersworld</span>
+              <span class="portal-logo" onclick="openPortal('Internshala')">Internshala</span>
+             
+        </div>
+    </section>
+
+    <section class="feature-section parsing-section">
+        <div class="content-left">
+            <h3>RESUME PARSING</h3>
+            <p class="tagline">Resumes that read themselves</p>
+            <p>Eliminate manual data entry. Our intelligent parser **automatically extracts** skills, experience, and education, instantly building structured, searchable profiles. This allows you to search, filter, and **rank candidates in seconds**.</p>
+        </div>
+        <div class="visual-right">
+            <h4 style="color:var(--primary-blue);">Resume Drop Zone (PDF/Doc Upload)</h4>
+            <div id="upload-box" style="border: 2px dashed #9CA3AF; padding: 25px 15px; border-radius: 8px; margin-bottom: 20px;">
+                <p id="upload-text" style="margin: 0; font-size: 1em;">Drag & drop or click below to select files.</p>
+                <input type="file" id="pdfUpload" accept=".pdf, .doc, .docx" style="display: none;" onchange="handleFileUpload(this.files)">
+                <button onclick="document.getElementById('pdfUpload').click()" style="background-color: var(--accent-green); color: var(--text-light); border: none; padding: 10px 20px; border-radius: 4px; margin-top: 10px; cursor: pointer; font-weight: 600;">
+                    Upload File
+                </button>
+            </div>
+            
+            <div class="parsing-steps">
+                <span id="step1" class="step-label">1. UPLOAD</span>
+                <span id="status-message" style="color:#EF4444; font-weight:700;">Awaiting file upload...</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section engagement-section">
+        <h3>CANDIDATE ENGAGEMENT</h3>
+        <p class="tagline">Keep every candidate in the loop</p>
+        <p>The platform makes it simple to send personalized reminders, timely updates, and constructive feedback. Every candidate stays informed, resulting in a **positive brand experience** regardless of the outcome.</p>
+        <div class="feedback-example">
+            <h4 style="color:var(--accent-green);">Candidate Friendly Feedback</h4>
+            <blockquote class="feedback-box">
+                <p>Overall, the panel members appreciated your performance during the interview. They mentioned that you show potential and possess the required skillset for the role.</p>
+                <p>The areas you can improve on are articulation and documentation.</p>
+                <p class="closing-note">Keep up the good work and continue to work on your aforementioned areas.</p>
+            </blockquote>
+        </div>
+    </section>
+    
+    <section class="feature-section scheduling-section">
+        <h3>INTERVIEW SCHEDULING</h3>
+        <p class="tagline">Interviews without the back and forth</p>
+        <p>Our scheduling tool instantly **syncs team calendars**, slots interviews based on availability, and captures feedback/notes in one place. Interviewers use scorecards for faster and **fairer hiring decisions**.</p>
+        <p class="cta">THE EDGE TEAMS NEED TO WIN TOP TALENT</p>
+    </section>
+
+
+    <section class="feature-section routing-section">
+        <h3>SMART CANDIDATE ROUTING</h3>
+        <p class="tagline">Automation that keeps candidates moving</p>
+        <p>Build custom **hiring workflows once** and let the system handle the rest. Set up stages like screening, assessments, and offers, then automate everything from stage advancement to panelist notifications.</p>
+        <div class="workflow-visual">
+             <p style="font-weight:600; text-align:center; color:var(--primary-blue);">Example Workflow: Design Team (Click a step for details)</p>
+             <ul id="workflow-steps-list">
+                 <li data-step="Sourcing" onclick="loadWorkflowDetails(this)">Sourcing</li>
+                 <li data-step="Screening" onclick="loadWorkflowDetails(this)">Screening</li>
+                 <li data-step="Design Assessment" onclick="loadWorkflowDetails(this)">Design Assessment</li>
+                 <li data-step="Interview" onclick="loadWorkflowDetails(this)">Interview</li>
+                 <li data-step="Hiring" onclick="loadWorkflowDetails(this)">Hiring</li>
+             </ul>
+             <div id="workflow-details">
+                <p style="font-style:italic; color:#6B7280;">Click a workflow step above to see the automated actions associated with that stage.</p>
+             </div>
+        </div>
+    </section>
+
+    <section class="feature-section integrations-section">
+        <h3>SEAMLESS INTEGRATIONS</h3>
+        <p class="tagline">Connected to your hiring universe</p>
+        <p>Your ATS shouldn't be an island. Our solution integrates fully with your existing **HRIS, payroll, CRM, and collaboration tools** so candidate data stays clean, synced, and actionable across your entire people stack.</p>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Scroll Animation Logic (Kept from previous versions)
+            const featureSections = document.querySelectorAll('.feature-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 
+            });
+
+            featureSections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // 2. Job Portal Button Click Logic (Updated to open external links)
+        function openPortal(portalName) {
+            let url = '';
+            switch(portalName) {
+                case 'LinkedIn':
+                    url = 'https://www.linkedin.com/jobs/';
+                    break;
+                case 'Indeed':
+                    url = 'https://www.indeed.com/';
+                    break;
+                case 'Naukri':
+                    url = 'https://www.naukri.com/';
+                    break;
+                    
+                     case 'Monster India':
+                    url = 'https://www.foundit.in/';
+                    break;
+                     case 'Freshersworld':
+                    url = 'https://www.freshersworld.com/';
+                    break;
+                     case 'Internshala':
+                    url = 'https://www.internshala.com/';
+                    break;
+                    
+
+               
+            }
+            // Opens the URL in a new browser tab
+            window.open(url, '_blank');
+        }
+
+       // PDF File Upload + Preview
+        function handleFileUpload(files) {
+            const statusMessage = document.getElementById('status-message');
+            const uploadText = document.getElementById('upload-text');
+            const step1 = document.getElementById('step1');
+
+            if (files.length > 0) {
+                const file = files[0];
+                const fileName = file.name;
+                const fileType = file.type;
+
+                step1.innerHTML = `1. UPLOAD (File: ${fileName})`;
+                step1.style.color = 'var(--accent-green)';
+                step1.style.fontWeight = '700';
+                uploadText.innerHTML = `File selected: ${fileName}`;
+                statusMessage.innerHTML = 'Parsing & Displaying file...';
+
+                if (fileType === "application/pdf") {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const pdfURL = e.target.result;
+
+                        const pdfFrame = document.createElement('iframe');
+                        pdfFrame.src = pdfURL;
+                        pdfFrame.width = "100%";
+                        // Height set via CSS: pdfFrame.height = "400px";
+                        pdfFrame.style.border = "1px solid #ccc";
+                        pdfFrame.style.marginTop = "10px";
+
+                        const oldPreview = document.getElementById('pdf-preview');
+                        if (oldPreview) oldPreview.remove();
+
+                        pdfFrame.id = 'pdf-preview';
+                        document.querySelector('.visual-right').appendChild(pdfFrame);
+
+                        statusMessage.style.color = 'var(--primary-blue)';
+                        statusMessage.innerHTML = 'PDF loaded successfully!';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    statusMessage.style.color = '#EF4444';
+                    statusMessage.innerHTML = 'Only PDF files can be previewed.';
+                }
+
+            } else {
+                step1.innerHTML = '1. UPLOAD';
+                statusMessage.innerHTML = 'Awaiting file upload...';
+                uploadText.innerHTML = 'Drag & drop or click below to select files.';
+            }
+        }
+
+        // 4. Workflow Step Click Logic (Kept from previous versions)
+        function loadWorkflowDetails(element) {
+            // Remove 'active' class from all steps
+            const allSteps = document.querySelectorAll('#workflow-steps-list li');
+            allSteps.forEach(step => step.classList.remove('active'));
+
+            // Add 'active' class to the clicked step
+            element.classList.add('active');
+
+            const stepName = element.getAttribute('data-step');
+            const detailsPanel = document.getElementById('workflow-details');
+            let detailsContent = '';
+
+            // Mock Data Assignment for each workflow step (PDF aligned)
+            switch(stepName) {
+                case 'Sourcing':
+                    detailsContent = `
+                        <h4>Automated Actions for: Sourcing</h4>
+                        <ul>
+                            <li><strong>Action 1:</strong> Auto-reply email (Thank you for applying).</li>
+                            <li><strong>Action 2:</strong> Route candidates from job portals into the pipeline.</li>
+                        </ul>
+                    `;                    break;
+                case 'Screening':
+                    detailsContent = `
+                        <h4>Automated Actions for: Screening</h4>
+                        <ul>
+                            <li><strong>Action 1:</strong> Send automated self-schedule link to candidate.</li>
+                            <li><strong>Action 2:</strong> Notify Recruiter: 'New candidate ready for screening.'</li>
+                        </ul>
+                    `;                    break;
+                case 'Design Assessment':
+                    detailsContent = `
+                        <h4>Automated Actions for: Design Assessment</h4>
+                        <ul>
+                            <li><strong>Action 1:</strong> Send link to assessment platform (e.g., HackerRank/Skill Test).</li>
+                            <li><strong>Action 2:</strong> Set automated reminder for candidate (48 hours before deadline).</li>
+                        </ul>
+                    `;                    break;
+                case 'Interview':
+                    detailsContent = `
+                        <h4>Automated Actions for: Interview</h4>
+                        <ul>
+                            <li><strong>Action 1:</strong> Create Zoom/Teams meeting invite and send to panel and candidate.</li>
+                            <li><strong>Action 2:</strong> Assign digital Scorecard to all panel members.</li>
+                        </ul>
+                    `;                    break;
+                case 'Hiring':
+                    detailsContent = `
+                        <h4>Automated Actions for: Hiring</h4>
+                        <ul>
+                            <li><strong>Action 1:</strong> Trigger Offer Letter generation and e-signature process.</li>
+                            <li><strong>Action 2:</strong> Trigger seamless handoff to Employee Onboarding module.</li>
+                        </ul>
+                    `;                    break;
+                default:
+                    detailsContent = '<p>No specific automation data found for this step.</p>';
+            }
+
+            detailsPanel.innerHTML = detailsContent;
+        }
+    </script>
+
+</body>
+</html>

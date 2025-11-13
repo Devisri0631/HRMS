@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Interview Process</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* Global Variables and Base Setup */
+    :root {
+      --bg: #f3f6fb;
+      --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+      --card: #ffffff;
+      --accent: #0066cc;
+      --muted: #64748b;
+      --dark: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      display: flex; /* Key for the two-panel layout */
+      height: 100vh;
+      color: var(--dark);
+      overflow: hidden; /* Prevent body scroll */
+    }
+
+   
+    
+    /* --- Main Content Area --- */
+    .main-content {
+        flex-grow: 1;
+        padding: 20px;
+        overflow-y: auto; 
+        background-color: var(--bg);
+    }
+
+    /* Main Content Container Styles */
+    .container {
+        max-width: 800px;
+        margin: 20px auto; 
+        background: #ffffff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        min-height: calc(100vh - 80px); 
+    }
+    
+    /* Main Content Styles - Interview Screening System */
+    h2 {
+      color: #007bff;
+      text-align: center;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+    h3 {
+      color: #1e3a8a; 
+      margin-top: 25px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+    }
+    .job-details {
+      background-color: #e0f7fa; 
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border: 1px solid #b2ebf2;
+    }
+    .job-details strong {
+      color: #007bff;
+    }
+
+    /* Skill List Grid Layout */
+    .skill-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .skill-list label {
+      display: block;
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+      user-select: none;
+    }
+    .skill-list input[type="checkbox"] {
+      display: none;
+    }
+    .skill-list input[type="checkbox"]:checked + label {
+      background-color: #059669; 
+      color: white;
+      border-color: #047857;
+      transform: scale(1.05); 
+    }
+    
+    /* File Upload Styling */
+    .upload-section {
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px dashed #007bff;
+      border-radius: 8px;
+      background-color: #eff6ff;
+    }
+    .upload-section label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+    #resumeFile {
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      padding: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: white;
+    }
+
+    /* Button Styling */
+    button[type="button"] { 
+      display: block;
+      width: 100%;
+      background-color: #f97316; 
+      color: white;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 35px;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+    button[type="button"]:hover {
+      background-color: #ea580c;
+    }
+
+    /* Result Section Styling */
+    #result {
+      margin-top: 35px;
+      padding: 25px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      font-weight: bold;
+      text-align: center;
+    }
+    .selected {
+      background-color: #d1fae5; 
+      color: #065f46;
+      border: 2px solid #34d399;
+    }
+    .rejected {
+      background-color: #fee2e2; 
+      color: #991b1b;
+      border: 2px solid #f87171;
+    }
+    .error {
+      background-color: #fef3c7; 
+      color: #92400e;
+      border: 2px solid #fbbf24;
+    }
+    .result-details {
+      margin-top: 15px;
+      font-weight: normal;
+      font-size: 0.9em;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div class="main-content">
+    <div class="container">
+      <h2>🎯 Interview Screening System</h2>
+      
+      <div class="job-details">
+          <p><strong>Job Role:</strong> Front-end Developer (Web UI)</p>
+          <p><strong>Required Core Skills (Total 4):</strong> HTML, CSS, JavaScript, React</p>
+          <p><strong>Minimum Match Required for Interview:</strong> 80%</p>
+      </div>
+      
+      <form id="screeningForm">
+          <h3>1. Confirm Your Core Skills:</h3>
+          <ul class="skill-list">
+              <li><input type="checkbox" id="s_html" name="skill" value="HTML"><label for="s_html">HTML</label></li>
+              <li><input type="checkbox" id="s_css" name="skill" value="CSS"><label for="s_css">CSS</label></li>
+              <li><input type="checkbox" id="s_js" name="skill" value="JavaScript"><label for="s_js">JavaScript</label></li>
+              <li><input type="checkbox" id="s_react" name="skill" value="React"><label for="s_react">React</label></li>
+              <li><input type="checkbox" id="s_git" name="skill" value="Git"><label for="s_git">Git</label></li>
+              <li><input type="checkbox" id="s_node" name="skill" value="Node.js"><label for="s_node">Node.js</label></li>
+          </ul>
+          
+          <div class="upload-section">
+              <h3>2. Upload Your Resume/CV:</h3>
+              <label for="resumeFile">Select file (PDF or DOCX are preferred):</label>
+              <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx" required>
+          </div>
+
+          <button type="button" onclick="checkEligibility()">SUBMIT PROFILE FOR SCREENING</button>
+      </form>
+      
+      <div id="result">
+          <p>Please complete both sections and submit to see your profile status.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+   
+
+    // --- Interview Screening Logic ---
+    function checkEligibility() {
+      const resultDiv = document.getElementById('result');
+      
+      // --- Step A: Resume Validation ---
+      const resumeFile = document.getElementById('resumeFile').files;
+      if (resumeFile.length === 0) {
+        resultDiv.className = 'error';
+        resultDiv.innerHTML = "🛑 **UPLOAD ERROR:** Please upload your Resume/CV to proceed.";
+        return; 
+      }
+      const uploadedFileName = resumeFile[0].name;
+
+      // --- Step B: Skill Matching Logic ---
+      const requiredSkills = ["HTML", "CSS", "JavaScript", "React"];
+      const totalRequiredSkills = requiredSkills.length; // 4
+      const minMatchPercentage = 80; // 80% Threshold
+
+      let matchedSkillsCount = 0;
+      const candidateSkillsCheckboxes = document.querySelectorAll('#screeningForm input[name="skill"]:checked');
+      
+      // Count how many required skills the candidate has selected
+      candidateSkillsCheckboxes.forEach(checkbox => {
+        if (requiredSkills.includes(checkbox.value)) {
+          matchedSkillsCount++;
+        }
+      });
+
+      // Calculate Percentage
+      let matchPercentage = 0;
+      if (totalRequiredSkills > 0) {
+        matchPercentage = (matchedSkillsCount / totalRequiredSkills) * 100;
+      }
+
+      // --- Step C: Final Status Determination and Display ---
+      let isEligible = matchPercentage >= minMatchPercentage;
+      
+      resultDiv.className = ''; 
+      
+      if (isEligible) {
+        // SELECTED STATUS
+        resultDiv.classList.add('selected');
+        resultDiv.innerHTML = `
+          🎉 **PROFILE SELECTED FOR INTERVIEW!**
+          <div class="result-details">
+            **Skill Match:** ${matchPercentage.toFixed(2)}% (Required: ${minMatchPercentage}%)<br>
+            **Matching Skills:** ${matchedSkillsCount} out of ${totalRequiredSkills} core skills matched.<br>
+            **Resume:** Successfully uploaded (**${uploadedFileName}**).<br>
+            **Next Step:** You will receive an email shortly with interview scheduling details.
+          </div>
+        `;
+      } else {
+        // REJECTED STATUS
+        resultDiv.classList.add('rejected');
+        resultDiv.innerHTML = `
+          ❌ **PROFILE REJECTED.**
+          <div class="result-details">
+            **Skill Match:** ${matchPercentage.toFixed(2)}% (Required: ${minMatchPercentage}%)<br>
+            **Matching Skills:** Only ${matchedSkillsCount} out of ${totalRequiredSkills} core skills matched.<br>
+            **Note:** The profile did not meet the minimum ${minMatchPercentage}% eligibility criteria.
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

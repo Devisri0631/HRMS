@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRMS Attendance Dashboard</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+        /* --- Root Variables and Base Styles --- */
+        :root {
+            --bg: #f3f6fb;
+            --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+            --card: #ffffff;
+            --accent: #0066cc;
+            --muted: #64748b;
+            --dark: #1e293b;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: var(--bg);
+            /* Main Flex Container */
+            display: flex; 
+            height: 100vh;
+            color: var(--dark);
+        }
+
+        
+
+        /* --- 2. Main Content Styles  --- */
+        .main-content {
+            flex-grow: 1; 
+            padding: 40px;
+            overflow-y: auto; 
+        }
+
+        .attendance-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .attendance-card h1 {
+            color: var(--accent);
+            text-align: left;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        
+        /* Input Section Styling */
+        .input-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        #employeeId {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            flex-grow: 1;
+            font-size: 16px;
+        }
+
+        /* Button Styling */
+        .input-section button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            color: white;
+            min-width: 120px;
+        }
+
+        .input-section button:nth-child(3) { /* Check-In */
+            background-color: var(--success);
+        }
+
+        .input-section button:nth-child(3):hover {
+            background-color: #1e7e34;
+        }
+
+        .input-section button:nth-child(4) { /* Check-Out */
+            background-color: var(--danger);
+        }
+
+        .input-section button:nth-child(4):hover {
+            background-color: #c82333;
+        }
+
+        /* Status Message */
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        /* Table Styling */
+        #attendanceTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        #attendanceTable th, #attendanceTable td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        #attendanceTable th {
+            background-color: var(--accent);
+            color: white;
+            text-transform: uppercase;
+        }
+
+        #attendanceTable tr:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+        
+        .pending td {
+            background-color: #fff3cd !important;
+            color: #856404;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="main-content">
+        <div class="attendance-card">
+            <h1>Attendance Tracking</h1>
+            
+            <div class="input-section">
+                <label for="employeeId">Employee ID:</label>
+                <input type="text" id="employeeId" placeholder="Ex: E101 (Suresh)">
+                <button onclick="checkIn()">✅ Check-In</button>
+                <button onclick="checkOut()">🚪 Check-Out</button>
+            </div>
+
+            <div id="statusMessage" class="message">Enter E101, E102, or E103 to test.</div>
+
+            <div class="attendance-table-container">
+                <h2>📊 Recent Records</h2>
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Check-In Time</th>
+                            <th>Check-Out Time</th>
+                            <th>Time Worked</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // Static Employee Data
+        const EMPLOYEES = {
+             "E101": { name: "Suresh", shift: "Morning (9am-6pm)" },
+            "E102": { name: "Priya", shift: "Evening (1pm-10pm)" },
+            "E103": { name: "Devi", shift: "General (10am-7pm)" },
+            "E104": { name: "sri", shift: "General (10am-7pm)" },
+            "E105": { name: "pujitha", shift: "General (10am-7pm)" },
+            "E106": { name: "sravani", shift: "General (10am-7pm)" },
+            "E107": { name: "lavanya", shift: "General (10am-7pm)" },
+            "E108": { name: "lahari", shift: "General (10am-7pm)" },
+            "E109": { name: "usha", shift: "General (10am-7pm)" },
+            "E110": { name: "manga", shift: "General (10am-7pm)" },
+            "E111": { name: "niharika", shift: "General (10am-7pm)" }
+        };
+
+        const ATTENDANCE_KEY = 'hrms_attendance_records';
+
+        // Helper function for Avatar Upload
+        const editBtn = document.getElementById("editAvatarBtn");
+        const input = document.getElementById("avatarInput");
+        const avatar = document.getElementById("avatar");
+
+        editBtn.addEventListener("click", () => input.click());
+
+        input.addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    avatar.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // --- DUMMY DATA SETUP ---
+        function calculateTimeWorked(checkInTime, checkOutTime) {
+            const diffMs = checkOutTime - checkInTime; 
+            if (diffMs < 0) return 'Error';
+
+            const seconds = Math.floor((diffMs / 1000) % 60);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)));
+
+            const format = (num) => String(num).padStart(2, '0');
+            return `${format(hours)}:${format(minutes)}:${format(seconds)}`;
+        }
+        
+        function getDummyRecords() {
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+
+            const todayStr = today.toISOString().slice(0, 10);
+            const yesterdayStr = yesterday.toISOString().slice(0, 10);
+
+            // Dummy Check-In times (milliseconds since epoch)
+            const timeIn1 = Date.parse(`${yesterdayStr} 09:00:00 GMT+0530`);
+            const timeOut1 = Date.parse(`${yesterdayStr} 17:30:00 GMT+0530`);
+            const timeIn2 = Date.parse(`${todayStr} 13:05:00 GMT+0530`);
+            
+            const timeWorked1 = calculateTimeWorked(timeIn1, timeOut1);
+
+            return [
+                { // Completed record from yesterday
+                    id: "E101",
+                    date: yesterdayStr,
+                    checkInTime: timeIn1,
+                    checkOutTime: timeOut1,
+                    timeWorked: timeWorked1,
+                    status: 'Completed'
+                },
+                { // In-progress record for today (PENDING)
+                    id: "E102",
+                    date: todayStr,
+                    checkInTime: timeIn2,
+                    checkOutTime: null,
+                    timeWorked: 'N/A',
+                    status: 'Present'
+                }
+            ];
+        }
+
+        function initializeLocalStorage() {
+            // Only set dummy data if storage is empty
+            if (!localStorage.getItem(ATTENDANCE_KEY)) {
+                const dummyData = getDummyRecords();
+                saveRecords(dummyData);
+            }
+        }
+        // --- END DUMMY DATA SETUP ---
+
+
+        // Loads records from browser localStorage
+        function loadRecords() {
+            const records = localStorage.getItem(ATTENDANCE_KEY);
+            return records ? JSON.parse(records) : [];
+        }
+
+        // Saves records to browser localStorage
+        function saveRecords(records) {
+            localStorage.setItem(ATTENDANCE_KEY, JSON.stringify(records));
+        }
+
+        // Displays status message
+        function displayMessage(message, isError = false) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = isError ? 'message error' : 'message success';
+        }
+
+        // --- Attendance Main Functions ---
+
+        function checkIn() {
+            const empId = document.getElementById('employeeId').value.trim().toUpperCase();
+            if (!empId) {
+                displayMessage("⚠️ Please enter an Employee ID.", true);
+                return;
+            }
+            if (!EMPLOYEES[empId]) {
+                displayMessage(`❌ Employee ID ${empId} not found.`, true);
+                return;
+            }
+
+            const records = loadRecords();
+            const today = new Date().toISOString().slice(0, 10);
+            const now = new Date();
+
+            const activeRecordIndex = records.findIndex(r => 
+                r.id === empId && r.date === today && r.checkOutTime === null
+            );
+
+            if (activeRecordIndex !== -1) {
+                const checkInTimeStr = new Date(records[activeRecordIndex].checkInTime).toLocaleTimeString();
+                displayMessage(`${EMPLOYEES[empId].name} is already Checked In today at ${checkInTimeStr}.`, true);
+                return;
+            }
+
+            const newRecord = {
+                id: empId,
+                date: today,
+                checkInTime: now.getTime(), 
+                checkOutTime: null,
+                timeWorked: 'N/A',
+                status: 'Present' 
+            };
+            records.push(newRecord);
+            saveRecords(records);
+            renderTable();
+            displayMessage(`✅ ${EMPLOYEES[empId].name} (ID: ${empId}) Check-In successful! Time: ${now.toLocaleTimeString()}`);
+        }
+
+        function checkOut() {
+            const empId = document.getElementById('employeeId').value.trim().toUpperCase();
+            if (!empId) {
+                displayMessage("⚠️ Please enter an Employee ID.", true);
+                return;
+            }
+            if (!EMPLOYEES[empId]) {
+                displayMessage(`❌ Employee ID ${empId} not found.`, true);
+                return;
+            }
+
+            const records = loadRecords();
+            const today = new Date().toISOString().slice(0, 10);
+            const now = new Date();
+
+            const activeRecordIndex = records.findIndex(r => 
+                r.id === empId && r.date === today && r.checkOutTime === null
+            );
+
+            if (activeRecordIndex === -1) {
+                displayMessage(`❌ ${EMPLOYEES[empId].name} has not Checked In today or already Checked Out.`, true);
+                return;
+            }
+
+            const checkInTime = records[activeRecordIndex].checkInTime;
+            records[activeRecordIndex].checkOutTime = now.getTime();
+            records[activeRecordIndex].timeWorked = calculateTimeWorked(checkInTime, now.getTime());
+            records[activeRecordIndex].status = 'Completed'; 
+
+            saveRecords(records);
+            renderTable();
+            displayMessage(`🚪 ${EMPLOYEES[empId].name} (ID: ${empId}) Check-Out successful! Time Worked: ${records[activeRecordIndex].timeWorked}`);
+        }
+
+        // Renders attendance records to the table
+        function renderTable() {
+            const records = loadRecords();
+            const tbody = document.getElementById('attendanceTable').querySelector('tbody');
+            tbody.innerHTML = ''; 
+
+            records.slice().reverse().forEach(record => {
+                const row = tbody.insertRow();
+                
+                const checkInDate = new Date(record.checkInTime);
+                const checkOutDate = record.checkOutTime ? new Date(record.checkOutTime) : null;
+
+                row.insertCell().textContent = record.id;
+                row.insertCell().textContent = record.date;
+                row.insertCell().textContent = checkInDate.toLocaleTimeString(); 
+                row.insertCell().textContent = checkOutDate ? checkOutDate.toLocaleTimeString() : 'PENDING';
+                row.insertCell().textContent = record.timeWorked;
+                row.insertCell().textContent = record.status;
+                
+                if (record.checkOutTime === null) {
+                    row.classList.add('pending');
+                }
+            });
+        }
+
+        // Initialize dummy data and render table when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeLocalStorage();
+            renderTable();
+        });
+    </script>
+</body>
+</html>

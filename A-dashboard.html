@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+      --card: #ffffff;
+      --accent: #0066cc;
+      --muted: #64748b;
+      --dark: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      display: flex;
+      height: 100vh;
+      color: var(--dark);
+    }
+
+     /* Main Content */
+    .content {
+      flex: 1;
+      padding: 40px 60px;
+      overflow-y: auto;
+      position: relative;
+      
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 28px;
+      margin-bottom: 30px;
+      display: inline-block;
+    }
+
+    /* Dashboard Header */
+    .banner {
+      background: linear-gradient(90deg, #0078ff, #00b4d8);
+      color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      filter: blur(8px);
+    }
+
+    .banner h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .banner p {
+      margin: 6px 0;
+      font-size: 16px;
+      color: #e2e8f0;
+    }
+
+    .banner .info {
+      display: flex;
+      gap: 25px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .info span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .info span:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Stats Section */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card i {
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .stat-card h3 {
+      margin: 5px 0;
+      font-size: 22px;
+      color: var(--dark);
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Recent Projects */
+    .recent {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .recent h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .recent ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .recent ul li {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .banner h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Right Content -->
+  <div class="content">
+    <h1><i class="fa-solid fa-house"></i> Dashboard</h1>
+
+    <!-- New Modern Banner -->
+    <div class="banner">
+      <h2>Welcome, Devi Sri 👋</h2>
+      <p>Data Analyst • Web Developer </p>
+      <div class="info">
+        <span><i class="fa-solid fa-location-dot"></i> Hyderabad</span>
+        <span><i class="fa-solid fa-envelope"></i> devi.sri@example.com</span>
+        <span><i class="fa-solid fa-phone"></i> +91 98765 43210</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>3</h3>
+        <p>Qualifications</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3>2</h3>
+        <p>Experience</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3>8</h3>
+        <p>Skills</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-diagram-project"></i>
+        <h3>5</h3>
+        <p>Projects</p>
+      </div>
+    </div>
+
+    <!-- Recent -->
+    <div class="recent">
+      <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Projects</h2>
+      <ul>
+        <li><b>Data Insights Dashboard</b> Built with Python & Power BI</li>
+        <li><b>E-commerce Website</b>HTML, CSS, JS responsive site</li>
+        <li><b>ML Stock Predictor</b>Time series forecasting model</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const editBtn = document.getElementById("editAvatarBtn");
+    const input = document.getElementById("avatarInput");
+    const avatar = document.getElementById("avatar");
+
+    editBtn.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          avatar.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>

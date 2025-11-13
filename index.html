@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRMS Dashboard</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --sidebar: linear-gradient(180deg, #1a73e8, #00b4d8);
+      --card: #ffffff;
+      --accent: #0066cc;
+      --muted: #64748b;
+      --dark: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      display: flex;
+      height: 100vh;
+      color: var(--dark);
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: var(--sidebar);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+      border-right: 2px solid #0077b6;
+      height: 100vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+       position: fixed;
+      left: 0;
+      top: 0;
+      
+      
+    }
+
+    .sidebar .profile {
+      text-align: center;
+    }
+
+    .sidebar .profile img {
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      border: 3px solid white;
+      transition: 0.3s;
+      object-fit: cover;
+    }
+
+    .sidebar .profile img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Edit Avatar link */
+    .edit-avatar {
+      display: inline-block;
+      font-size: 13px;
+      color: #ffffff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-decoration: underline;
+      transition: 0.3s;
+      margin-top: 8px;
+    }
+
+    .edit-avatar:hover {
+      color: #dce9ff;
+    }
+
+    .sidebar h2 {
+      margin-top: 20px;
+      margin-bottom: 3px;
+      font-size: 25px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      width: 100%;
+      margin-top: 30px;
+      padding: 0;
+      margin-bottom: 30px;
+    }
+
+    .sidebar ul li {
+      padding: 15px 25px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar ul li:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-left: 4px solid #fff;
+      transform: translateX(5px);
+    }
+
+    .sidebar ul li a {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Right Panel */
+    .main-content {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      height: 100vh;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="profile">
+      <img id="avatar" src="devi_profile.jpg" alt="Profile Photo" />
+      <div>
+      <button class="edit-avatar" id="editAvatarBtn">Edit Avatar</button>
+      <input type="file" id="avatarInput" accept="image/*" />
+      </div>
+      <h2>Devi Sri</h2>
+    </div>
+
+    <ul>
+      <li onclick="loadPage('A-dashboard.html', this)" class="active"><i class="fa-solid fa-house"></i>&nbsp; Dashboard</li>
+      <li onclick="loadPage('B-profile.html', this)"><i class="fa-solid fa-user-tie"></i>&nbsp; Profile</li>
+      <li onclick="loadPage('C-leave mng.html', this)"><i class="fa-solid fa-calendar-days"></i>&nbsp; Leave Management</li>
+      <li onclick="loadPage('D-Attendance mng.html', this)"><i class="fa-solid fa-calendar-check"></i>&nbsp; Attendance</li>
+      <li onclick="loadPage('E-Interview process.html', this)"><i class="fa-solid fa-user-tie"></i>&nbsp; Interview Process</li>
+      <li onclick="loadPage('F-Payroll.html', this)"><i class="fa-solid fa-money-bill-wave"></i>&nbsp; Payroll</li>
+      <li onclick="loadPage('G-Resource mng.html', this)"><i class="fa-solid fa-user-cog"></i>&nbsp; Resource Management</li>
+      <li onclick="loadPage('H-Performance mng.html', this)"><i class="fa-solid fa-chart-line"></i>&nbsp; Performance</li>
+      <li onclick="loadPage('I-Training.html', this)"><i class="fa-solid fa-chalkboard-user"></i>&nbsp; Training Administration</li>
+      <li onclick="loadPage('J-HR benefits.html', this)"><i class="fa-solid fa-handshake"></i>&nbsp; HR Benefits</li>
+      <li onclick="loadPage('K-Resource allocation.html', this)"><i class="fa-solid fa-sitemap"></i>&nbsp; Resource Allocation</li>
+      <li onclick="loadPage('L.Hiring process.html', this)"><i class="fa-solid fa-user-plus"></i>&nbsp; Hiring Process</li>
+    </ul>
+  </div>
+
+  <!-- Right Panel -->
+  <div id="main-content" class="main-content">
+    <iframe id="pageFrame" src="A-dashboard.html" frameborder="0" style="width:100%;height:100%;"></iframe>
+  </div>
+
+  <script>
+    
+  // Avatar edit feature (runs once)
+  const editBtn = document.getElementById("editAvatarBtn");
+  const input = document.getElementById("avatarInput");
+  const avatar = document.getElementById("avatar");
+
+  editBtn.addEventListener("click", () => input.click());
+
+  input.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        avatar.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  //  Page loader function (for right panel)
+  function loadPage(page, element) {
+    // Highlight active menu item
+    const items = document.querySelectorAll('.sidebar ul li');
+    items.forEach(item => item.classList.remove('active'));
+    element.classList.add('active');
+
+    // Load new content in main content area
+    fetch(page)
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('main-content').innerHTML = 
+          `<iframe src="${page}" frameborder="0" style="width:100%;height:100%;"></iframe>`;
+      })
+      .catch(error => {
+        document.getElementById('main-content').innerHTML = "<p style='color:red;'>Error loading page.</p>";
+        console.error(error);
+      });
+  }
+
+  </script>
+
+</body>
+</html>
